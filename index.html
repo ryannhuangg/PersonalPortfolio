@@ -1511,7 +1511,7 @@ nav .brand {
 
 .skills,
 .gh {
-  padding: 22px 26px;
+  padding: 24px;
   border-radius: 20px;
 }
 
@@ -1541,8 +1541,44 @@ nav .brand {
   border-radius: 999px;
 }
 
-.gh[hidden] {
-  display: none;
+.gh__cal {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 8px;
+}
+
+@media (max-width: 560px) {
+  .gh__cal {
+    grid-template-columns: auto 520px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+}
+
+.gh__mo {
+  grid-column: 2;
+  display: grid;
+  gap: 3px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.gh__mo span {
+  white-space: nowrap;
+}
+
+.gh__wd {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 3px;
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.gh__wd span {
+  display: flex;
+  align-items: center;
 }
 
 .gh__grid {
@@ -1567,6 +1603,7 @@ nav .brand {
 .gh__n {
   margin-top: 12px;
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 
@@ -2620,11 +2657,11 @@ html.motion-off .chip {
 }
 
 .gh {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .gh h2 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -2885,7 +2922,11 @@ html.motion-off .chip {
   </section></div>
   <div class="gh glass" id="gh">
     <h2>GitHub activity</h2>
-    <div class="gh__grid" id="gh-grid"></div>
+    <div class="gh__cal">
+      <div class="gh__mo" id="gh-mo" aria-hidden="true"></div>
+      <div class="gh__wd" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+      <div class="gh__grid" id="gh-grid"></div>
+    </div>
     <p class="gh__n" id="gh-n">Loading GitHub activity…</p>
   </div>
   <h2 class="c-blue">Software</h2>
@@ -3418,18 +3459,31 @@ html.motion-off .chip {
       var days = d.contributions;
       if (!days || !days.length) return Promise.reject();
       var grid = document.getElementById("gh-grid");
-      var first = new Date(days[0].date + "T00:00:00").getDay();
-      var html = "";
+      var day = function (s) { return new Date(s + "T00:00:00"); };
+      var fmt = function (s, o) { return day(s).toLocaleDateString("en-US", o); };
+      var first = day(days[0].date).getDay();
+      var weeks = Math.ceil((first + days.length) / 7);
+      var html = "", mo = "", total = 0;
+      var label = function (s, col) { return '<span style="grid-column:' + (col + 1) + ' / span 3">' + fmt(s, { month: "short" }) + "</span>"; };
       for (var i = 0; i < first; i++) html += "<i></i>";
-      days.forEach(function (x) {
-        html += '<i data-l="' + x.level + '" title="' + x.count + " on " + x.date + '"></i>';
+      days.forEach(function (x, j) {
+        total += x.count;
+        var col = Math.floor((first + j) / 7);
+        // label each month at the week it starts in; the leading partial month only if it has room for text
+        if (x.date.slice(8) === "01" && weeks - col >= 2) {
+          if (!mo && col >= 3) mo = label(days[0].date, 0);
+          mo += label(x.date, col);
+        }
+        html += '<i data-l="' + +x.level + '" title="' + +x.count + (x.count === 1 ? " contribution" : " contributions") + " on " + fmt(x.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) + '"></i>';
       });
       grid.innerHTML = html;
-      var total = 0;
-      days.forEach(function (x) { total += x.count; });
-      document.getElementById("gh-n").textContent = total + " contributions in the last year";
-      box.hidden = false;
-    })
+      var mr = document.getElementById("gh-mo");
+      mr.style.gridTemplateColumns = "repeat(" + weeks + ", 1fr)";
+      mr.innerHTML = mo;
+      var cal = mr.parentNode;
+      cal.scrollLeft = cal.scrollWidth; // phones: open on the latest weeks
+      var range = { month: "short", year: "numeric" };
+      document.getElementById("gh-n").textContent = total + " contributions, " + fmt(days[0].date, range) + " – " + fmt(days[days.length - 1].date, range);    })
     .catch(function () {
       var g = document.getElementById("gh-grid");
       var cells = "";
