@@ -1185,6 +1185,7 @@ nav .brand {
 .mq__c[data-c="violet"] { --gt: var(--c-violet); --ga: var(--c-violet); }
 .mq__c[data-c="aqua"] { --gt: var(--c-aqua); --ga: var(--c-aqua); }
 .mq__c[data-c="green"] { --gt: var(--c-green); --ga: var(--c-green); }
+.mq__c[data-c="red"] { --gt: var(--c-red); --ga: var(--c-red); }
 .mq__c[data-c="blue"] { --ga: var(--c-blue); }
 
 .mq__img {
@@ -1654,6 +1655,7 @@ nav .brand {
 .sl[data-c="violet"] { --ga: var(--c-violet); --gt: var(--c-violet); }
 .sl[data-c="aqua"] { --ga: var(--c-aqua); --gt: var(--c-aqua); }
 .sl[data-c="green"] { --ga: var(--c-green); --gt: var(--c-green); }
+.sl[data-c="red"] { --ga: var(--c-red); --gt: var(--c-red); }
 
 .sl .mq__img {
   height: auto;

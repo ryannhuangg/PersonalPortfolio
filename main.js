@@ -496,10 +496,12 @@ if(!root)return;
 var BI=["assets/bursar-logo.png","assets/bursar-dashboard.png","assets/bursar-setup.png","assets/bursar-loans.png"];
 var PI=["assets/pivisualize-logo.png","assets/pivisualize-home.png","assets/pivisualize-anim.png"];
 var WI=["assets/wiki-logo.png","assets/wiki-photos.png","assets/wiki-guide.png","assets/wiki-council.png"];
+var SI=["assets/cubingtools.png"];
 var data=[
 ["Bursar","Desktop finance tracker for college students' expenses, with budgets, loans and CSV export.",["Electron","Supabase"],"blue","https://github.com/ryannhuangg/Bursar-College-Finance-Tracker","Download from GitHub",BI],
 ["PiVisualize","Interactive math site with step-by-step animations, built in HTML/CSS/JS and animated with Python.",["Manim","Python","Live"],"violet","https://pivisualize.vercel.app","Try it out",PI],
 ["Our Streets Trenton","Community wiki on local urban planning.",["HTML/CSS/JS","Supabase","Live"],"aqua","https://ryannhuangg.github.io/WikiForBetterTrenton/","Try it out",WI],
+["Am I Sub-X?","Drop a csTimer export and get a bootstrapped answer to what you are sub at your chosen confidence.",["JavaScript","Statistics","Live"],"red","https://ryannhuangg.github.io/cubingtools/","Try it out",SI],
 ["Reliquary","NeoForge 1.21.1 Minecraft mod adding custom accessories and talismans via Curios.",["Java","NeoForge","Curios API"],"yellow","https://github.com/ryannhuangg/Reliquary","View on GitHub"],
 ["colab2 JupyterHub","Bug testing and fixes on a second JupyterHub cluster.",["JupyterHub","uLab"],"aqua","https://github.com/ryannhuangg","View on GitHub"],
 ["Morse-code LED circuit","Truth table, K-maps and a six-chip logic build.",["CD4000","ECE 150"],"green","https://github.com/ryannhuangg","View on GitHub"],
@@ -550,7 +552,7 @@ function fill(){
   if(window.__ready&&p[6])window.__ready(box);
   Array.prototype.forEach.call(dots.children,function(b,k){b.classList.toggle("on",k===i)});
 }
-var ids=["bursar","pivisualize","wiki","reliquary","colab2","morse","vending"];
+var ids=["bursar","pivisualize","wiki","subx","reliquary","colab2","morse","vending"];
 window.__slGo=function(id){
   var k=ids.indexOf(id);
   if(k<0)return;
@@ -592,7 +594,7 @@ var done=false;
 function go(){
   if(done||!m.clientWidth||!c.offsetWidth)return;
   done=true;
-  var d=t.scrollWidth/2+6,p=1-(m.clientWidth*0.94-c.offsetWidth)/d;
+  var d=t.scrollWidth/2+6,p=1-(m.clientWidth-c.offsetWidth)/2/d;
   p=Math.max(0,Math.min(1,p));
   t.style.animationDelay=(-p*40)+"s";
   if(ro)ro.disconnect();
