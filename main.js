@@ -52,7 +52,7 @@
       it.el.style.setProperty("--mx", (e.clientX - r.left) * k + "px");
       it.el.style.setProperty("--my", (e.clientY - r.top) * k + "px");
     }
-    if (!tick && (near || navMoving) && last) {
+    if (!tick && (near || navMoving)) {
       tick = true;
       requestAnimationFrame(function () { tick = false; paint(); });
     }
@@ -232,7 +232,6 @@
       inner.appendChild(el);
       return { l: b[0], n: b[2], s: s, e: e === null ? 1e9 : e };
     });
-    
     var hold = null;
     var read = function () {
       var m = tlc.scrollLeft / PX;
@@ -350,8 +349,7 @@
     tlc.addEventListener("pointermove", pick);
     tlc.addEventListener("click", function (e) {
       if (e.target.closest(".tlpop")) return;
-      var onEv = e.target.closest(".ev");
-      if (onEv) return;
+      if (e.target.closest(".ev")) return;
       if (hot && hot.url) window.open(hot.url, "_blank", "noopener");
       else if (hot && hot.pop) hot.pop();
       else popClose();
@@ -363,11 +361,8 @@
       read();
     });
     tlc.addEventListener("scroll", read, { passive: true });
-    var home = function () {
-      tlc.scrollLeft = nowM * PX;
-      read();
-    };
-    home();
+    tlc.scrollLeft = nowM * PX;
+    read();
     var dragX = null;
     var startL = 0;
     tlc.addEventListener("pointerdown", function (e) {
@@ -471,16 +466,36 @@
           if (!mo && col >= 3) mo = label(days[0].date, 0);
           mo += label(x.date, col);
         }
-        html += '<i data-l="' + +x.level + '" title="' + +x.count + (x.count === 1 ? " contribution" : " contributions") + " on " + fmt(x.date, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) + '"></i>';
+        html += '<i role="img" data-l="' + +x.level + '" aria-label="' + (x.count || "No") + (x.count === 1 ? " contribution" : " contributions") + " on " + fmt(x.date, { month: "long", day: "numeric" }) + '."></i>';
       });
       grid.innerHTML = html;
+      var tip = document.createElement("div");
+      tip.className = "gh__tip";
+      document.body.appendChild(tip);
+      grid.addEventListener("mouseover", function (e) {
+        var t = e.target.getAttribute("aria-label");
+        if (!t) return;
+        var r = e.target.getBoundingClientRect();
+        tip.textContent = t;
+        var cx = r.left + r.width / 2, half = tip.offsetWidth / 2 + 8;
+        var x = Math.min(innerWidth - half, Math.max(half, cx));
+        var below = r.top < tip.offsetHeight + 16;
+        tip.style.left = x + "px";
+        tip.style.top = (below ? r.bottom : r.top) + "px";
+        tip.style.setProperty("--ax", cx - x + "px");
+        tip.classList.toggle("below", below);
+        tip.classList.add("on");
+      });
+      grid.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
+      window.addEventListener("scroll", function () { tip.classList.remove("on"); }, true);
       var mr = document.getElementById("gh-mo");
       mr.style.gridTemplateColumns = "repeat(" + weeks + ", 1fr)";
       mr.innerHTML = mo;
       var cal = mr.parentNode;
       cal.scrollLeft = cal.scrollWidth;
       var range = { month: "short", year: "numeric" };
-      document.getElementById("gh-n").textContent = total + " contributions, " + fmt(days[0].date, range) + " – " + fmt(days[days.length - 1].date, range);    })
+      document.getElementById("gh-n").textContent = total + " contributions, " + fmt(days[0].date, range) + " – " + fmt(days[days.length - 1].date, range);
+    })
     .catch(function () {
       var g = document.getElementById("gh-grid");
       var cells = "";
@@ -566,9 +581,7 @@ function set(k){
   root.classList.remove("stop");
   root.classList.add("out");
   setTimeout(function(){fill();root.classList.remove("out")},180);
-  bar.style.animation="none";
-  void bar.offsetWidth;
-  bar.style.animation="";
+  rearm();
 }
 bar.addEventListener("animationend",function(){set(i+1)});
 function rearm(){
