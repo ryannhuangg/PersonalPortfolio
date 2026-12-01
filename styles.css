@@ -369,9 +369,7 @@ p.lead {
   color: var(--c-blue);
 }
 
-.tag.hw { color: var(--c-green); }
 .tag.lab { color: var(--c-violet); }
-.tag.edu { color: var(--c-yellow); }
 .tag.aqua { color: var(--c-aqua); }
 
 .proj-grid {
@@ -752,7 +750,6 @@ footer {
 .tb[data-l="school"] { --lc: var(--c-yellow); }
 .tb[data-l="cube"] { --lc: var(--c-aqua); }
 .tb[data-l="work"] { --lc: var(--c-violet); }
-.tb[data-l="proj"] { --lc: var(--c-green); }
 
 .tb.fut {
   -webkit-mask-image: linear-gradient(90deg, #000 var(--solid), transparent);
@@ -818,7 +815,6 @@ footer {
 .tlg span[data-l="school"] { color: var(--c-yellow); }
 .tlg span[data-l="cube"] { color: var(--c-aqua); }
 .tlg span[data-l="work"] { color: var(--c-violet); }
-.tlg span[data-l="proj"] { color: var(--c-green); }
 
 .pbs {
   position: absolute;
@@ -1519,7 +1515,7 @@ nav .brand {
 }
 
 .tlc__in {
-  height: 204px;
+  height: 114px;
 }
 
 .tb {
@@ -1770,8 +1766,6 @@ nav .brand {
 :root[data-theme="light"] .ev[data-l="cube"] { --lc: #1f9c88; }
 :root[data-theme="light"] .tb[data-l="work"],
 :root[data-theme="light"] .ev[data-l="work"] { --lc: #7a5bbf; }
-:root[data-theme="light"] .tb[data-l="proj"],
-:root[data-theme="light"] .ev[data-l="proj"] { --lc: #4f9a1f; }
 
 nav {
   height: 54px;

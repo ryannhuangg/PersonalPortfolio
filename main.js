@@ -181,10 +181,7 @@
       ["school", 0, "Cooper Union", "2026-08-01", "2030-05-31", "plan"],
       ["cube", 1, "Cubing", "2023-10-01", null],
       ["work", 2, "USSCL captain", "2025-08-01", "2026-06-30"],
-      ["work", 2, "µLab", "2026-09-01", null],
-      ["proj", 3, "Bursar", "2026-06-01", null],
-      ["proj", 4, "Reliquary", "2026-09-01", null],
-      ["proj", 5, "PiVisualize", "2026-11-01", null]
+      ["work", 2, "µLab", "2026-09-01", null]
     ];
     var events = [
       ["cube", 5, "Cubes on the Bayside Spring 2024", "2024-03-16", "", "", "https://www.worldcubeassociation.org/competitions/CubesontheBaysideSpring2024"],
@@ -230,22 +227,14 @@
       }
       el.innerHTML = "<span>" + b[2] + "</span>";
       inner.appendChild(el);
-      return { l: b[0], n: b[2], s: s, e: e === null ? 1e9 : e };
+      return { n: b[2], s: s, e: e === null ? 1e9 : e };
     });
     var hold = null;
     var read = function () {
       var m = tlc.scrollLeft / PX;
       dEl.textContent = MN[Math.floor(m) % 12] + " " + (2022 + Math.floor(m / 12));
       if (hold) return;
-      var names = [];
-      var pn = 0;
-      spans.forEach(function (s) {
-        if (m < s.s || m > s.e) return;
-        if (s.l === "proj") pn++;
-        else names.push(s.n);
-      });
-      if (pn) names.push(pn + (pn === 1 ? " project" : " projects"));
-      sEl.textContent = names.join(" · ");
+      sEl.textContent = spans.filter(function (s) { return m >= s.s && m <= s.e; }).map(function (s) { return s.n; }).join(" · ");
     };
     var evs = [];
     var hot = null;
@@ -517,10 +506,7 @@ var data=[
 ["PiVisualize","Interactive math site with step-by-step animations, built in HTML/CSS/JS and animated with Python.",["Manim","Python","Live"],"violet","https://pivisualize.vercel.app","Try it out",PI],
 ["Our Streets Trenton","Community wiki on local urban planning.",["HTML/CSS/JS","Supabase","Live"],"aqua","https://ryannhuangg.github.io/WikiForBetterTrenton/","Try it out",WI],
 ["Am I Sub-X?","Drop a csTimer export and get a bootstrapped answer to what you are sub at your chosen confidence.",["JavaScript","Statistics","Live"],"red","https://ryannhuangg.github.io/cubingtools/","Try it out",SI],
-["Reliquary","NeoForge 1.21.1 Minecraft mod adding custom accessories and talismans via Curios.",["Java","NeoForge","Curios API"],"yellow","https://github.com/ryannhuangg/Reliquary","View on GitHub"],
-["colab2 JupyterHub","Bug testing and fixes on a second JupyterHub cluster.",["JupyterHub","uLab"],"aqua","https://github.com/ryannhuangg","View on GitHub"],
-["Morse-code LED circuit","Truth table, K-maps and a six-chip logic build.",["CD4000","ECE 150"],"green","https://github.com/ryannhuangg","View on GitHub"],
-["Vending machine FSM","D flip-flop state machine, simulated in Logisim and built on a breadboard.",["Logisim","ECE 150"],"green","https://github.com/ryannhuangg","View on GitHub"]
+["Reliquary","NeoForge 1.21.1 Minecraft mod adding custom accessories and talismans via Curios.",["Java","NeoForge","Curios API"],"yellow","https://github.com/ryannhuangg/Reliquary","View on GitHub"]
 ];
 var n=root.querySelector(".sl__n");
 var t=root.querySelector(".sl__t");
@@ -567,7 +553,7 @@ function fill(){
   if(window.__ready&&p[6])window.__ready(box);
   Array.prototype.forEach.call(dots.children,function(b,k){b.classList.toggle("on",k===i)});
 }
-var ids=["bursar","pivisualize","wiki","subx","reliquary","colab2","morse","vending"];
+var ids=["bursar","pivisualize","wiki","subx","reliquary"];
 window.__slGo=function(id){
   var k=ids.indexOf(id);
   if(k<0)return;
